@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Token launch radar</p>
+    <h1>Launch Radar</h1>
+    <p class="lede">Which protocols are most likely to launch a token next — and what each launch would be worth. One board, ranked by implied value, from a sealed snapshot. No names were picked by hand: every row is scored by the same formula.</p>
+    <p class="source" id="source-line">Loading the snapshot…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="facts" id="facts" aria-label="Snapshot facts"></section>
+
+  <section class="panel" aria-label="How the value is figured">
+    <h2>How the value is figured</h2>
+    <p class="formula">implied value = TVL × category multiple × growth factor × age factor</p>
+    <div class="model-grid">
+      <div>
+        <h3>Category multiple</h3>
+        <p>The median market-cap-to-TVL ratio of the protocols in the same category whose token already trades. A category with fewer than four traded protocols uses the whole snapshot's median instead, and the board says which basis each row used.</p>
+      </div>
+      <div>
+        <h3>Growth factor</h3>
+        <p>1 + the seven-day TVL change, clamped to −50%…+100%, weighted at 0.4. A protocol growing fast is worth more than one shrinking at the same size; a missing report counts as no change.</p>
+      </div>
+      <div>
+        <h3>Age factor</h3>
+        <p>0.8 + up to 0.2 for up to three years listed. A protocol that has held value for years without issuing a token has more pent-up launch value than a week-old pool. Unknown age counts as 0.9.</p>
+      </div>
+    </div>
+    <p class="note">Implied values are a ranking device, not a prediction and not a price. They say which launches look biggest relative to each other, from the snapshot's own figures. Verify any protocol on its own page before you farm it.</p>
+    <div class="table-scroll">
+      <table class="comps" id="comps">
+        <caption>Comparables: median market-cap-to-TVL multiple per category, from the protocols whose token already trades</caption>
+        <thead><tr><th scope="col">Category</th><th scope="col">Traded protocols</th><th scope="col">Median multiple</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Board controls">
+    <div class="tabs" role="tablist" aria-label="Board views">
+      <button type="button" role="tab" id="tab-board" aria-selected="true">Board</button>
+      <button type="button" role="tab" id="tab-live" aria-selected="false">Already trades</button>
+    </div>
+    <div class="filters" id="filters">
+      <label class="field">Search
+        <input type="search" id="q" placeholder="Name or slug" autocomplete="off">
+      </label>
+      <label class="field">Category
+        <select id="category"><option value="">All categories</option></select>
+      </label>
+      <label class="field">Chain
+        <select id="chain"><option value="">All chains</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="watchlist"> Watchlist only</label>
+      <label class="check"><input type="checkbox" id="early"> Early only (below the floor)</label>
+    </div>
+    <p class="count" id="count" role="status"></p>
+  </section>
+
+  <section id="board-view" aria-label="Ranked board">
+    <div class="table-scroll">
+      <table class="board" id="board">
+        <thead>
+          <tr>
+            <th scope="col" data-sort="rank" aria-sort="ascending">Rank</th>
+            <th scope="col" data-sort="name">Protocol</th>
+            <th scope="col" data-sort="category">Category</th>
+            <th scope="col">Chains</th>
+            <th scope="col" data-sort="tvl_usd">TVL</th>
+            <th scope="col" data-sort="change_7d">7d</th>
+            <th scope="col" data-sort="age_days">Age</th>
+            <th scope="col" data-sort="implied_value_usd">Implied value</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="board-empty" hidden>No protocol matches these filters. Clear the search or widen the category and chain.</p>
+  </section>
+
+  <section id="live-view" hidden aria-label="Protocols whose token already trades">
+    <p class="note">Set aside, not ranked: these protocols already trade, so they cannot launch. They are the comparables the multiples come from — the market's own pricing, shown here with the market caps the snapshot records.</p>
+    <div class="table-scroll">
+      <table class="board" id="live">
+        <thead>
+          <tr>
+            <th scope="col">Protocol</th>
+            <th scope="col">Category</th>
+            <th scope="col">Chains</th>
+            <th scope="col">TVL</th>
+            <th scope="col">Market cap</th>
+            <th scope="col">7d</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="What the board leaves out">
+    <h2>What the board leaves out, on purpose</h2>
+    <p>Wrapped, staked and bridged products of tokens that already trade are not launches, and neither are exchanges, versioned pools, or protocols whose token already trades. The board ranks only protocols the snapshot records as having no token at all, and it says so in those words — the snapshot records no token, it does not prove a protocol will never have one. A protocol can be on the board and still never launch.</p>
+  </section>
+
+  <footer>
+    <p id="foot-line"></p>
+  </footer>
+</main>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="detail-head">
+    <h2 id="detail-title"></h2>
+    <button type="button" id="detail-close" aria-label="Close detail view">×</button>
+  </div>
+  <div id="detail-body"></div>
+</dialog>
+
+<script src="../data.js"></script>
+<script src="radar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
